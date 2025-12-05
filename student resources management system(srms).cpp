@@ -1,10 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-
 #define STUDENT_FILE "students.txt"
 #define CREDENTIAL_FILE "credentials.txt"
-
 struct Student {
     int rollno;
     char name[50];
@@ -223,21 +221,17 @@ void viewStudents() {
 
     fclose(fp);
 }
-
 /* ================= SEARCH STUDENT ================= */
 void searchStudent() {
     int rollno, found = 0;
     struct Student st;
-
     FILE *fp = fopen(STUDENT_FILE, "r");
     if (!fp) {
         printf("Error opening file\n");
         return;
     }
-
     printf("\nEnter Roll No to search: ");
     scanf("%d", &rollno);
-
     while (fscanf(fp, "%d %s %f", &st.rollno, st.name, &st.marks) == 3) {
         if (st.rollno == rollno) {
             printf("Student Found: %d %s %.2f\n", st.rollno, st.name, st.marks);
@@ -245,18 +239,14 @@ void searchStudent() {
             break;
         }
     }
-
     if (!found)
         printf("Student with Roll No %d not found.\n", rollno);
-
     fclose(fp);
 }
-
 /* ================= UPDATE STUDENT ================= */
 void updateStudent() {
     int rollno, found = 0;
     struct Student st;
-
     FILE *fp = fopen(STUDENT_FILE, "r");
     FILE *temp = fopen("temp.txt", "w");
 
@@ -264,7 +254,6 @@ void updateStudent() {
         printf("Error opening file\n");
         return;
     }
-
     printf("\nEnter Roll No to update: ");
     scanf("%d", &rollno);
 
@@ -281,7 +270,6 @@ void updateStudent() {
         }
         fprintf(temp, "%d %s %.2f\n", st.rollno, st.name, st.marks);
     }
-
     fclose(fp);
     fclose(temp);
 
@@ -294,23 +282,18 @@ void updateStudent() {
         remove("temp.txt");
     }
 }
-
 /* ================= DELETE STUDENT ================= */
 void deleteStudent() {
     int rollno, found = 0;
     struct Student st;
-
     FILE *fp = fopen(STUDENT_FILE, "r");
     FILE *temp = fopen("temp.txt", "w");
-
     if (!fp || !temp) {
         printf("Error opening file\n");
         return;
     }
-
     printf("\nEnter Roll No to delete: ");
     scanf("%d", &rollno);
-
     while (fscanf(fp, "%d %s %f", &st.rollno, st.name, &st.marks) == 3) {
         if (st.rollno == rollno) {
             printf("Deleted: %d %s %.2f\n", st.rollno, st.name, st.marks);
@@ -319,10 +302,8 @@ void deleteStudent() {
             fprintf(temp, "%d %s %.2f\n", st.rollno, st.name, st.marks);
         }
     }
-
     fclose(fp);
     fclose(temp);
-
     if (found) {
         remove(STUDENT_FILE);
         rename("temp.txt", STUDENT_FILE);
